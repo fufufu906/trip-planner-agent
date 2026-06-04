@@ -1,0 +1,29 @@
+providers:
+  - id: https
+    config:
+      url: "http://127.0.0.1:8000/api/trip/plan"  # <-- 改为 127.0.0.1
+      method: "POST"
+      timeout: 120000
+      headers:
+        "Content-Type": "application/json"
+# 下面保持不变...
+      body:
+        city: "北京"
+        start_date: "2025-06-01"
+        end_date: "2025-06-03"
+        travel_days: 3              # 这里是纯数字
+        accommodation: "经济型酒店"
+        transportation: "公共交通"
+        preferences:
+          - "历史文化"              # 纯粹的 YAML 数组
+          - "美食"
+        free_text_input: "尽量安排故宫"
+      responseParser: "json.data"
+
+tests:
+  # 为了配合上面的写死配置，我们这里只留一个最简单的测试用例，清空 vars
+  - assert:
+      - type: javascript
+        value: "output.days.length === 3"
+      - type: icontains
+        value: "故宫"
