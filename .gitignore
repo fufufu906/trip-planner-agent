@@ -1,2 +1,31 @@
+﻿# Environment
 .env
+.env.local
+.env.*.local
+
+# Dependencies
 node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Raw data / temp
+_amap_raw.json
+abc.txt
